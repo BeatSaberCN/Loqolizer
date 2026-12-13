@@ -26,8 +26,8 @@ git submodule init
 git submodule update
 ```
 
-Use `qpm s build` to build.  
-Use `qpm qmod zip` to get the `qmod` file.
+Use `qpm s protobuf_build && qpm s build` to build.  
+Use `qpm qmod zip` to get release mod.
 
 ## Embedded Data
 
@@ -49,13 +49,19 @@ WIP, online data download feature not available.
 
 The mod will iterate over every available version of data for every mod, and use the first matched data.
 
-## How to release this mod
+# Protobuf Integration
+
+- if you update `src/snapshot.proto`, you should install [protoc](https://github.com/protocolbuffers/protobuf/releases) and run `qpm s protobuf`.
+
+# How to release this mod
 
 For maintainers of this repo.
 
 ### Option 1: auto pre-release
 
-In the action `auto-release.yml`, the mod checks whether the latest release (including pre-release) is synchronized with `ssl10n.csv`. If not, auto-bump the version and make a pre-release. Based on the `master` branch.
+This mode has been disabled for temporary.
+
+In action `auto-release.yml`, the mod check if the latest release(including pre-release) is synchronized with `ssl10n.csv`. If not, auto bump version and make a pre-release. Based on the `master` branch.
 
 The maintainer in this repo can test and update the pre-release to the latest release.
 
